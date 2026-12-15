@@ -139,6 +139,13 @@ trait RepositoryService {
 
   private def deleteRepositoryOnModel(userName: String, repositoryName: String)(implicit s: Session): Unit = {
 //    Activities.filter(_.byRepository(userName, repositoryName)).delete
+    IssueCustomFields
+    .filter(t =>
+      t.userName === userName.bind &&
+      t.repositoryName === repositoryName.bind
+    )
+    .delete
+    CustomFields.filter(_.byRepository(userName, repositoryName)).delete
     Collaborators.filter(_.byRepository(userName, repositoryName)).delete
     CommitComments.filter(_.byRepository(userName, repositoryName)).delete
     IssueLabels.filter(_.byRepository(userName, repositoryName)).delete
